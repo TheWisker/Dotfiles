@@ -57,7 +57,7 @@ ya pkg add Reledia/glow
 hyprpm update || true
 yes | hyprpm add https://github.com/ManofJELLO/HyprWindowShade
 hyprpm enable HyprWindowShade
-hyprpm reload
+hyprpm reload -n
 # <==============================================================================>
 #  Generate initial Matugen color files for first login
 # <==============================================================================>
