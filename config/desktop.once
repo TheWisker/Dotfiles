@@ -61,7 +61,7 @@ hyprpm reload -n
 # <==============================================================================>
 #  Generate initial Matugen color files for first login
 # <==============================================================================>
-(cd ~/.config/matugen && matugen image /usr/share/wallpapers/Wallpaper000.png) || true
+(cd ~/.config/matugen && matugen image --source-color-index 0 /usr/share/wallpapers/Wallpaper000.png) || true
 # <==============================================================================>
 exit 0
 # <==============================================================================>
