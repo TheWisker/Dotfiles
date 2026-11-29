@@ -1,0 +1,217 @@
+# <==============================>
+
+#   ██╗   ██╗ █████╗ ███████╗██╗
+#   ╚██╗ ██╔╝██╔══██╗╚══███╔╝██║
+#    ╚████╔╝ ███████║  ███╔╝ ██║
+#     ╚██╔╝  ██╔══██║ ███╔╝  ██║
+#      ██║   ██║  ██║███████╗██║
+#      ╚═╝   ╚═╝  ╚═╝╚══════╝╚═╝
+
+# <==============================>
+#       @Author: TheWisker
+# <==============================>
+#    Yazi File Manager Config
+# <==============================>
+
+# <==============================>
+#      File Manager Section
+# <==============================>
+[mgr]
+# <==============================>
+# width for parent, width for current, width for preview
+# <==============================>
+ratio = [3, 8, 10]
+# <==============================>
+# File sorting method
+# <==============================>
+sort_by = 'natural'
+# <==============================>
+# Sort case-sensitively
+# <==============================>
+sort_sensitive = true
+# <==============================>
+# Display files in reverse order
+# <==============================>
+sort_reverse = false
+# <==============================>
+# Display directories first
+# <==============================>
+sort_dir_first = true
+# <==============================>
+# Transliterate filenames for sorting (i.e. replaces Â as A, Æ as AE, etc.), only available if sort_by = 'natural'
+# <==============================>
+sort_translit = true
+# <==============================>
+#
+# <==============================>
+linemode = 'permissions'
+# <==============================>
+# Show hidden files
+# <==============================>
+show_hidden = true
+# <==============================>
+# Show the path of the symlink file point to, after the filename
+# <==============================>
+show_symlink = true
+# <==============================>
+# The number of files to keep above and below the cursor when moving through the file list
+# <==============================>
+scrolloff = 5
+# <==============================>
+#mouse_events
+# <==============================>
+# The terminal title format
+# <==============================>
+title_format = '{cwd}'
+# <==============================>
+
+# <==============================>
+#        Preview Section
+# <==============================>
+[preview]
+# <==============================>
+# Wrap long lines in the code preview
+# <==============================>
+wrap = 'no'
+# <==============================>
+# The width of a tab character (\t) in spaces
+# <==============================>
+tab_size = 2
+# <==============================>
+# Maximum preview width for images
+# <==============================>
+max_width = 900 # ~1920x(10/21)
+# <==============================>
+# Maximum preview height for images
+# <==============================>
+max_height = 500 # ~1080x(10/21)
+# <==============================>
+# Wait for at least the specified milliseconds before starting to send image preview data to the terminal
+# <==============================>
+image_delay = 100
+# <==============================>
+# The filter used on image downscaling
+# <==============================>
+image_filter = 'lanczos3'
+# <==============================>
+# Quality on pre-caching images, range 50-90
+# <==============================>
+image_quality = 75
+# <==============================>
+
+# <==============================>
+#         Opener Section
+# <==============================>
+[opener]
+# <==============================>
+edit = [
+	{ run = 'micro "$@"', block = true, desc = 'Edit', for = 'unix' },
+]
+# <==============================>
+open = [
+	{ run = 'xdg-open "$1"', desc = 'Open', for = 'unix' },
+]
+# <==============================>
+reveal = [
+	{ run = 'thunar "$(dirname "$1")"', desc = 'Reveal in Thunar', for = 'unix' },
+]
+# <==============================>
+extract = [
+	{ run = 'ya pub extract --list "$@"', desc = 'Extract here', for = 'unix' },
+]
+# <==============================>
+
+# <==============================>
+#     Opening Rules Section
+# <==============================>
+[open]
+# <==============================>
+rules = [
+	# Directories
+	{ url = '*/', use = [ 'edit', 'open', 'reveal' ] },
+
+	# Plain text & text-based application formats
+	{ mime = 'text/*', use = [ 'edit', 'reveal' ] },
+	{ mime = 'application/{json,javascript,xml,toml,x-yaml,x-shellscript,sql,x-zerosize,x-subrip}', use = [ 'edit', 'reveal' ] },
+
+	# Archives
+	{ mime = 'application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,x-arc,x-bzip*,x-lha,x-lharc,x-lz4}', use = [ 'extract', 'open', 'reveal' ] },
+
+	# Media, PDFs & Office documents (delegated to mimeapps.list via xdg-open)
+	{ mime = '{image,audio,video}/*', use = [ 'open', 'reveal' ] },
+	{ mime = 'application/pdf', use = [ 'open', 'reveal' ] },
+
+	# Fallback for everything else (including extensionless files)
+	{ url = '*', use = [ 'open', 'reveal' ] },
+]
+# <==============================>
+
+# <==============================>
+#      Task Manager Section
+# <==============================>
+[tasks]
+# <==============================>
+# Maximum number of concurrent micro-tasks
+# <==============================>
+micro_workers = 16
+# <==============================>
+# Maximum number of concurrent macro-tasks
+# <==============================>
+macro_workers = 12
+# <==============================>
+# Maximum number of retries when a bizarre failure occurs
+# <==============================>
+bizarre_retry = 3
+# <==============================>
+# Exclude the preload tasks created by the system from the task list
+# <==============================>
+suppress_preload = true
+# <==============================>
+# Maximum memory allocation limit in bytes for decoding a single image, 0 for unlimited
+# <==============================>
+image_alloc = 0
+# <==============================>
+# An array of [width, height], maximum image size (in pixels) for decoding a single image, and 0 for unlimited
+# <==============================>
+image_bound = [0, 0]
+# <==============================>
+
+# <==============================>
+#         Plugin Section
+# <==============================>
+[plugin]
+# <==============================>
+prepend_previewers = [
+	{ url = '*.md', run = 'glow' },
+]
+# <==============================>
+
+# <==============================>
+#          Input Section
+# <==============================>
+[input]
+# <==============================>
+# Control the cursor blinking
+# <==============================>
+cursor_blink = true
+# <==============================>
+
+# <==============================>
+#[confirm]
+# <==============================>
+
+# <==============================>
+
+# <==============================>
+#[pick]
+# <==============================>
+
+# <==============================>
+
+# <==============================>
+#[which]
+# <==============================>
+
+# <==============================>
+
+# <==============================>

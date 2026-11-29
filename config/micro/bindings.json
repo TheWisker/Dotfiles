@@ -1,0 +1,18 @@
+{
+    "F1": "command:fzf",
+    "F3": "command:tree",
+    "Alt-t": "ShellMode",
+    "F5": "command:runit",
+    "F2": "command:jumptag",
+    "F12": "command:makeup",
+    "F9": "command:makeupbg",
+    "Ctrl-w": "command:vsplit",
+    "Alt-w": "lua:wc.wordCount",
+    "F4": "command:clearBookmarks",
+    "Alt-c": "lua:comment.comment",
+    "Ctrl-Alt-w": "command:hsplit",
+    "Alt-b": "command:nextBookmark",
+    "Ctrl-b": "command:toggleBookmark",
+    "Ctrl-Tab": "NextSplit|FirstSplit",
+    "Shift-Alt-b": "command:prevBookmark"
+}

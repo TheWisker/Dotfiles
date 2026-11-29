@@ -1,0 +1,282 @@
+# <==================================================================================================>
+
+#   ███╗   ███╗██╗███╗   ███╗███████╗ █████╗ ██████╗ ██████╗ ███████╗   ██╗     ██╗███████╗████████╗
+#   ████╗ ████║██║████╗ ████║██╔════╝██╔══██╗██╔══██╗██╔══██╗██╔════╝   ██║     ██║██╔════╝╚══██╔══╝
+#   ██╔████╔██║██║██╔████╔██║█████╗  ███████║██████╔╝██████╔╝███████╗   ██║     ██║███████╗   ██║
+#   ██║╚██╔╝██║██║██║╚██╔╝██║██╔══╝  ██╔══██║██╔═══╝ ██╔═══╝ ╚════██║   ██║     ██║╚════██║   ██║
+#   ██║ ╚═╝ ██║██║██║ ╚═╝ ██║███████╗██║  ██║██║     ██║     ███████║██╗███████╗██║███████║   ██║
+#   ╚═╝     ╚═╝╚═╝╚═╝     ╚═╝╚══════╝╚═╝  ╚═╝╚═╝     ╚═╝     ╚══════╝╚═╝╚══════╝╚═╝╚══════╝   ╚═╝
+
+# <==================================================================================================>
+#                                         @Author: TheWisker
+# <==================================================================================================>
+#            List of mimetypes to app associations for defining which apps open which files
+# <==================================================================================================>
+#  Default applications for opening files:
+# <==================================================================================================>
+[Default Applications]
+# Directories
+inode/directory=thunar.desktop;
+
+# Web & HTML
+text/html=chromium.desktop;
+application/xhtml+xml=firefox.desktop;chromium.desktop;
+x-scheme-handler/http=firefox.desktop;chromium.desktop;torbrowser.desktop;
+x-scheme-handler/https=firefox.desktop;chromium.desktop;torbrowser.desktop;
+x-scheme-handler/about=firefox.desktop;
+x-scheme-handler/unknown=firefox.desktop;
+
+# Plain Text, Configs & Code
+application/javascript=micro.desktop;code-oss.desktop;
+application/json=micro.desktop;code-oss.desktop;
+application/octet-stream=micro.desktop;code-oss.desktop;
+application/sql=micro.desktop;dbeaver-ce.desktop;io.dbeaver.DBeaver.desktop;
+application/toml=micro.desktop;code-oss.desktop;
+application/x-docbook+xml=micro.desktop;
+application/x-executable=micro.desktop;
+application/x-ipynb+json=code-oss.desktop;micro.desktop;
+application/x-shellscript=micro.desktop;code-oss.desktop;
+application/x-tex=micro.desktop;code-oss.desktop;
+application/x-yaml=micro.desktop;code-oss.desktop;
+application/x-zerosize=micro.desktop;code-oss.desktop;
+application/xml=micro.desktop;code-oss.desktop;
+text/css=micro.desktop;code-oss.desktop;
+text/csv=micro.desktop;libreoffice-calc.desktop;
+text/javascript=micro.desktop;code-oss.desktop;
+text/markdown=micro.desktop;obsidian.desktop;code-oss.desktop;
+text/plain=micro.desktop;code-oss.desktop;
+text/x-c++hdr=micro.desktop;code-oss.desktop;
+text/x-c++src=micro.desktop;code-oss.desktop;
+text/x-chdr=micro.desktop;code-oss.desktop;
+text/x-cmake=micro.desktop;code-oss.desktop;
+text/x-csrc=micro.desktop;code-oss.desktop;
+text/x-diff=org.gnome.Meld.desktop;micro.desktop;
+text/x-lua=micro.desktop;code-oss.desktop;
+text/x-patch=org.gnome.Meld.desktop;micro.desktop;
+text/x-python=micro.desktop;code-oss.desktop;
+text/x-rust=micro.desktop;code-oss.desktop;
+text/x-shellscript=micro.desktop;code-oss.desktop;
+text/x-systemd-unit=micro.desktop;code-oss.desktop;
+text/x-tex=micro.desktop;code-oss.desktop;
+text/xml=micro.desktop;code-oss.desktop;
+
+# Databases
+application/vnd.sqlite3=dbeaver-ce.desktop;io.dbeaver.DBeaver.desktop;
+application/x-sqlite3=dbeaver-ce.desktop;io.dbeaver.DBeaver.desktop;
+
+# Documents, PDFs, Ebooks & Comics
+application/epub+zip=calibre-ebook-viewer.desktop;
+application/oxps=org.gnome.Papers.desktop;
+application/pdf=org.gnome.Papers.desktop;
+application/postscript=org.gnome.Papers.desktop;
+application/vnd.amazon.mobi8-ebook=calibre-ebook-viewer.desktop;
+application/vnd.comicbook+zip=info.febvre.Komikku.desktop;org.gnome.Papers.desktop;
+application/vnd.comicbook-rar=info.febvre.Komikku.desktop;org.gnome.Papers.desktop;
+application/vnd.ms-xpsdocument=org.gnome.Papers.desktop;
+application/x-cbr=info.febvre.Komikku.desktop;org.gnome.Papers.desktop;
+application/x-cbz=info.febvre.Komikku.desktop;org.gnome.Papers.desktop;
+application/x-dvi=org.gnome.Papers.desktop;
+application/x-fictionbook+xml=calibre-ebook-viewer.desktop;
+application/x-mobipocket-ebook=calibre-ebook-viewer.desktop;
+image/vnd.djvu=org.gnome.Papers.desktop;calibre-ebook-viewer.desktop;
+
+# Office Suites (LibreOffice)
+application/msexcel=libreoffice-calc.desktop;
+application/mspowerpoint=libreoffice-impress.desktop;
+application/msword=libreoffice-writer.desktop;
+application/rtf=libreoffice-writer.desktop;
+application/vnd.ms-excel=libreoffice-calc.desktop;
+application/vnd.ms-powerpoint=libreoffice-impress.desktop;
+application/vnd.ms-word=libreoffice-writer.desktop;
+application/vnd.oasis.opendocument.database=libreoffice-base.desktop;
+application/vnd.oasis.opendocument.formula=libreoffice-math.desktop;
+application/vnd.oasis.opendocument.graphics=libreoffice-draw.desktop;
+application/vnd.oasis.opendocument.graphics-template=libreoffice-draw.desktop;
+application/vnd.oasis.opendocument.presentation=libreoffice-impress.desktop;
+application/vnd.oasis.opendocument.presentation-template=libreoffice-impress.desktop;
+application/vnd.oasis.opendocument.spreadsheet=libreoffice-calc.desktop;
+application/vnd.oasis.opendocument.spreadsheet-template=libreoffice-calc.desktop;
+application/vnd.oasis.opendocument.text=libreoffice-writer.desktop;
+application/vnd.oasis.opendocument.text-template=libreoffice-writer.desktop;
+application/vnd.openxmlformats-officedocument.presentationml.presentation=libreoffice-impress.desktop;
+application/vnd.openxmlformats-officedocument.spreadsheetml.sheet=libreoffice-calc.desktop;
+application/vnd.openxmlformats-officedocument.wordprocessingml.document=libreoffice-writer.desktop;
+application/x-dos_ms_excel=libreoffice-calc.desktop;
+application/x-dos_ms_powerpoint=libreoffice-impress.desktop;
+application/x-dos_ms_word=libreoffice-writer.desktop;
+application/x-excel=libreoffice-calc.desktop;
+application/x-ms-excel=libreoffice-calc.desktop;
+application/x-ms-powerpoint=libreoffice-impress.desktop;
+application/x-ms-word=libreoffice-writer.desktop;
+application/x-msexcel=libreoffice-calc.desktop;
+application/x-mspowerpoint=libreoffice-impress.desktop;
+application/x-msword=libreoffice-writer.desktop;
+application/x-powerpoint=libreoffice-impress.desktop;
+application/x-word=libreoffice-writer.desktop;
+application/xls=libreoffice-calc.desktop;
+
+# Archives & Disk Images (File Roller)
+application/gzip=org.gnome.FileRoller.desktop;
+application/vnd.efi.img=org.gnome.FileRoller.desktop;
+application/vnd.rar=org.gnome.FileRoller.desktop;
+application/x-7z-compressed=org.gnome.FileRoller.desktop;
+application/x-bzip=org.gnome.FileRoller.desktop;
+application/x-bzip2=org.gnome.FileRoller.desktop;
+application/x-bzip-compressed-tar=org.gnome.FileRoller.desktop;
+application/x-cd-image=org.gnome.FileRoller.desktop;
+application/x-compressed-tar=org.gnome.FileRoller.desktop;
+application/x-gtar=org.gnome.FileRoller.desktop;
+application/x-gzip=org.gnome.FileRoller.desktop;
+application/x-lz4=org.gnome.FileRoller.desktop;
+application/x-lz4-compressed-tar=org.gnome.FileRoller.desktop;
+application/x-rar=org.gnome.FileRoller.desktop;
+application/x-tar=org.gnome.FileRoller.desktop;
+application/x-xz=org.gnome.FileRoller.desktop;
+application/x-xz-compressed-tar=org.gnome.FileRoller.desktop;
+application/x-zstd-compressed-tar=org.gnome.FileRoller.desktop;
+application/zip=org.gnome.FileRoller.desktop;
+application/zstd=org.gnome.FileRoller.desktop;
+multipart/x-gzip=org.gnome.FileRoller.desktop;
+multipart/x-zip=org.gnome.FileRoller.desktop;
+
+# Audio (Gapless / G4Music)
+application/x-audacity-project=audacity.desktop;
+application/x-audacity-project+sqlite3=audacity.desktop;
+audio/aac=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/flac=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/mp3=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/mp4=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/mpeg=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/mpegurl=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/ogg=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/opus=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/vorbis=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/wav=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/webm=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/x-aiff=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/x-flac=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/x-m4a=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/x-midi=vlc.desktop;
+audio/x-mp3=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/x-mpegurl=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/x-ms-wma=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/x-musepack=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/x-oggflac=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/x-opus+ogg=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/x-scpls=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/x-vorbis=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/x-vorbis+ogg=com.github.neithern.g4music.desktop;vlc.desktop;
+audio/x-wav=com.github.neithern.g4music.desktop;vlc.desktop;
+
+# Images & Vector Graphics (Geeqie, GIMP, Inkscape)
+image/avif=org.geeqie.Geeqie.desktop;gimp.desktop;
+image/bmp=org.geeqie.Geeqie.desktop;gimp.desktop;
+image/gif=org.geeqie.Geeqie.desktop;firefox.desktop;
+image/heif=org.geeqie.Geeqie.desktop;gimp.desktop;
+image/jpeg=org.geeqie.Geeqie.desktop;gimp.desktop;
+image/jxl=org.geeqie.Geeqie.desktop;gimp.desktop;
+image/png=org.geeqie.Geeqie.desktop;gimp.desktop;
+image/svg+xml=firefox.desktop;org.inkscape.Inkscape.desktop;
+image/svg+xml-compressed=org.inkscape.Inkscape.desktop;firefox.desktop;
+image/tiff=org.geeqie.Geeqie.desktop;gimp.desktop;
+image/vnd.adobe.photoshop=gimp.desktop;
+image/vnd.microsoft.icon=org.geeqie.Geeqie.desktop;gimp.desktop;
+image/webp=org.geeqie.Geeqie.desktop;gimp.desktop;
+image/x-tga=org.geeqie.Geeqie.desktop;gimp.desktop;
+image/x-xbitmap=org.geeqie.Geeqie.desktop;gimp.desktop;
+image/x-xcf=gimp.desktop;
+
+# Video (SMPlayer primary, VLC fallback)
+video/3gp=smplayer.desktop;vlc.desktop;
+video/3gpp=smplayer.desktop;vlc.desktop;
+video/avi=smplayer.desktop;vlc.desktop;
+video/divx=smplayer.desktop;vlc.desktop;
+video/flv=smplayer.desktop;vlc.desktop;
+video/mp4=smplayer.desktop;vlc.desktop;
+video/mp4v-es=smplayer.desktop;vlc.desktop;
+video/mpeg=smplayer.desktop;vlc.desktop;
+video/msvideo=smplayer.desktop;vlc.desktop;
+video/quicktime=smplayer.desktop;vlc.desktop;
+video/vnd.divx=smplayer.desktop;vlc.desktop;
+video/vnd.rn-realvideo=smplayer.desktop;vlc.desktop;
+video/webm=smplayer.desktop;vlc.desktop;
+video/x-avi=smplayer.desktop;vlc.desktop;
+video/x-flv=smplayer.desktop;vlc.desktop;
+video/x-m4v=smplayer.desktop;vlc.desktop;
+video/x-matroska=smplayer.desktop;vlc.desktop;
+video/x-mpeg2=smplayer.desktop;vlc.desktop;
+video/x-ms-asf=smplayer.desktop;vlc.desktop;
+video/x-ms-wmv=smplayer.desktop;vlc.desktop;
+video/x-msvideo=smplayer.desktop;vlc.desktop;
+video/x-ogm=smplayer.desktop;vlc.desktop;
+video/x-ogm+ogg=smplayer.desktop;vlc.desktop;
+video/x-theora=smplayer.desktop;vlc.desktop;
+video/x-theora+ogg=smplayer.desktop;vlc.desktop;
+
+# Torrents, Feeds, Maps & Remote Desktop
+application/atom+xml=io.gitlab.news_flash.NewsFlash.desktop;firefox.desktop;
+application/geo+json=org.gnome.Maps.desktop;micro.desktop;
+application/gpx+xml=org.gnome.Maps.desktop;
+application/rss+xml=io.gitlab.news_flash.NewsFlash.desktop;firefox.desktop;
+application/vnd.google-earth.kml+xml=org.gnome.Maps.desktop;
+application/x-bittorrent=org.qbittorrent.qBittorrent.desktop;
+application/x-remmina=org.remmina.Remmina.desktop;
+
+# Custom URI Scheme Handlers
+x-scheme-handler/discord=vesktop.desktop;
+x-scheme-handler/feed=io.gitlab.news_flash.NewsFlash.desktop;
+x-scheme-handler/geo=org.gnome.Maps.desktop;
+x-scheme-handler/heroic=heroic.desktop;
+x-scheme-handler/lutris=net.lutris.Lutris.desktop;
+x-scheme-handler/magnet=org.qbittorrent.qBittorrent.desktop;
+x-scheme-handler/obsidian=obsidian.desktop;
+x-scheme-handler/rdp=org.remmina.Remmina.desktop;
+x-scheme-handler/spice=org.remmina.Remmina.desktop;
+x-scheme-handler/steam=steam.desktop;
+x-scheme-handler/steamlink=steam.desktop;
+x-scheme-handler/vnc=org.remmina.Remmina.desktop;
+x-scheme-handler/vscode=code-oss-url-handler.desktop;code-oss.desktop;
+
+# <==================================================================================================>
+#  Other applications capable of opening files:
+# <==================================================================================================>
+[Added Associations]
+inode/directory=thunar.desktop;yazi.desktop;kitty-open.desktop;code-oss.desktop;org.geeqie.Geeqie.desktop;org.gnome.gitg.desktop;org.gnome.Meld.desktop;org.gnome.EasyTAG.desktop;smplayer.desktop;vlc.desktop;
+text/html=firefox.desktop;micro.desktop;code-oss.desktop;
+text/plain=micro.desktop;code-oss.desktop;obsidian.desktop;
+text/markdown=obsidian.desktop;code-oss.desktop;firefox.desktop;
+text/csv=libreoffice-calc.desktop;code-oss.desktop;
+text/css=micro.desktop;code-oss.desktop;
+text/x-c++src=micro.desktop;code-oss.desktop;
+text/x-csrc=micro.desktop;code-oss.desktop;
+text/x-chdr=micro.desktop;code-oss.desktop;
+text/x-python=micro.desktop;code-oss.desktop;
+text/x-rust=micro.desktop;code-oss.desktop;
+text/x-lua=micro.desktop;code-oss.desktop;
+text/x-systemd-unit=micro.desktop;code-oss.desktop;
+text/x-tex=micro.desktop;code-oss.desktop;
+application/x-shellscript=micro.desktop;code-oss.desktop;kitty-open.desktop;
+application/sql=micro.desktop;dbeaver-ce.desktop;io.dbeaver.DBeaver.desktop;code-oss.desktop;
+application/vnd.sqlite3=dbeaver-ce.desktop;io.dbeaver.DBeaver.desktop;
+application/x-ipynb+json=code-oss.desktop;micro.desktop;
+application/x-zerosize=micro.desktop;code-oss.desktop;
+application/octet-stream=micro.desktop;code-oss.desktop;
+application/x-executable=micro.desktop;
+application/pdf=org.gnome.Papers.desktop;com.github.jeromerobert.pdfarranger.desktop;org.inkscape.Inkscape.desktop;libreoffice-draw.desktop;gimp.desktop;firefox.desktop;
+application/epub+zip=calibre-ebook-viewer.desktop;calibre-gui.desktop;
+application/x-7z-compressed=org.gnome.FileRoller.desktop;
+application/vnd.efi.img=org.gnome.FileRoller.desktop;
+image/jpeg=org.geeqie.Geeqie.desktop;gimp.desktop;com.github.maoschanz.drawing.desktop;org.kde.kolourpaint.desktop;io.gitlab.adhami3310.Converter.desktop;io.github.nate_xyz.Conjure.desktop;com.github.jeromerobert.pdfarranger.desktop;app.fotema.Fotema.desktop;
+image/png=org.geeqie.Geeqie.desktop;gimp.desktop;com.github.maoschanz.drawing.desktop;org.kde.kolourpaint.desktop;io.gitlab.adhami3310.Converter.desktop;io.github.nate_xyz.Conjure.desktop;com.github.jeromerobert.pdfarranger.desktop;app.fotema.Fotema.desktop;
+image/webp=org.geeqie.Geeqie.desktop;gimp.desktop;io.gitlab.adhami3310.Converter.desktop;io.github.nate_xyz.Conjure.desktop;
+image/avif=org.geeqie.Geeqie.desktop;gimp.desktop;io.gitlab.adhami3310.Converter.desktop;io.github.nate_xyz.Conjure.desktop;
+image/svg+xml=org.inkscape.Inkscape.desktop;org.geeqie.Geeqie.desktop;gimp.desktop;micro.desktop;
+audio/flac=vlc.desktop;smplayer.desktop;audacity.desktop;org.gnome.EasyTAG.desktop;
+audio/mpeg=vlc.desktop;smplayer.desktop;audacity.desktop;org.gnome.EasyTAG.desktop;
+audio/ogg=vlc.desktop;smplayer.desktop;audacity.desktop;org.gnome.EasyTAG.desktop;
+audio/x-wav=vlc.desktop;smplayer.desktop;audacity.desktop;org.gnome.EasyTAG.desktop;
+video/mp4=smplayer.desktop;vlc.desktop;fr.handbrake.ghb.desktop;io.github.jliljebl.Flowblade.desktop;
+video/x-matroska=smplayer.desktop;vlc.desktop;fr.handbrake.ghb.desktop;io.github.jliljebl.Flowblade.desktop;
+video/x-ms-wmv=smplayer.desktop;vlc.desktop;fr.handbrake.ghb.desktop;
+video/webm=smplayer.desktop;vlc.desktop;fr.handbrake.ghb.desktop;firefox.desktop;
+# <==================================================================================================>

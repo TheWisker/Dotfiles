@@ -1,0 +1,204 @@
+# <=======================>
+
+#    ██████╗ ██╗████████╗
+#   ██╔════╝ ██║╚══██╔══╝
+#   ██║  ███╗██║   ██║
+#   ██║   ██║██║   ██║
+#   ╚██████╔╝██║   ██║
+#    ╚═════╝ ╚═╝   ╚═╝
+
+# <=======================>
+#    @Author: TheWisker
+# <=======================>
+#     Git Configuration
+# <=======================>
+[user]
+# <=======================>
+	name = TheWisker
+	username = TheWisker
+	email = TheWisker@protonmail.com
+	signingKey = TheWisker (Developer Master Key)
+# <=======================>
+[github]
+# <=======================>
+	# Target user account for GitHub integrations
+	user = TheWisker
+# <=======================>
+[core]
+# <=======================>
+	editor = micro
+	# Fix action, allows not tab indent, removes trailing spaces
+	whitespace = fix,-indent-with-non-tab,trailing-space
+	# Set pager to use to delta as to get good diff output
+	pager = delta
+	# Automatically drop carriage returns to make everything unix
+	autocrlf = input
+	# Use filesystem monitor to speed up status
+	fsmonitor = true
+	# Use cache to speed up status
+	untrackedCache = true
+# <=======================>
+[init]
+# <=======================>
+	# Default branch name for newly initialized repositories
+	defaultBranch = master
+# <=======================>
+[diff]
+# <=======================>
+	# Default visual tool for comparing files
+	tool = meld
+	# Detect renamed files automatically
+	renames = true
+	# Use advanced algorithm for cleaner code block moves
+	algorithm = histogram
+	# Colorize blocks of code that were moved rather than edited
+	colorMoved = plain
+# <=======================>
+[delta]
+# <=======================>
+	tabs = 4
+	dark = true
+	hyperlinks = true
+	true-color = always
+	side-by-side = true
+	line-numbers = true
+	hunk-label = 'Line'
+	file-style = purple
+	max-line-distance = 1.0
+	pager = bat -p --wrap=never
+# <=======================>
+[status]
+# <=======================>
+	# Show summary of submodule changes in status output
+	submoduleSummary = true
+# <=======================>
+[commit]
+# <=======================>
+	# Require GPG signature for all commits
+	gpgSign = true
+	# Show diff of changes in the commit message editor
+	verbose = true
+# <=======================>
+[push]
+# <=======================>
+	# Push local tags automatically with commits
+	followTags = true
+	# Automatically set upstream branch on first push
+	autoSetupRemote = true
+# <=======================>
+[fetch]
+# <=======================>
+	# Fetch from all configured remotes simultaneously
+	all = true
+	# Remove local tracking branches if deleted on remote
+	prune = true
+	# Remove local tags if deleted on remote
+	pruneTags = true
+# <=======================>
+[merge]
+# <=======================>
+	# Default visual tool for resolving conflicts
+	tool = meld
+	# Show base file state alongside local and remote during conflicts
+	conflictstyle = zdiff3
+# <=======================>
+[rebase]
+# <=======================>
+	# Automatically organize fixup commits during interactive rebase
+	autoSquash = true
+	# Keep stacked branches updated when rebasing
+	updateRefs = true
+# <=======================>
+[checkout]
+# <=======================>
+	# Default target for remote tracking branches
+	defaultRemote = origin
+# <=======================>
+[rerere]
+# <=======================>
+	enabled = true
+	autoupdate = true
+# <=======================>
+[web]
+# <=======================>
+	# Default browser for web-based git utilities
+	browser = firefox
+# <=======================>
+[help]
+# <=======================>
+	# Wait for user confirmation before executing typo corrections
+	autocorrect = prompt
+# <=======================>
+[absorb]
+# <=======================>
+	# Git-absorb max commits to look back, by default 10
+    maxStack=1000
+	# Generate only one fixup commit for all hunks that absorb into the same commit
+	oneFixupPerCommit = true
+	# Always use commit SHA as fixup target instead of using message if unique
+	fixupTargetAlwaysSHA = false
+	# Generate fixups for any author’s commits, even if its not you
+	forceAuthor = true
+# <=======================>
+[difftool]
+# <=======================>
+	# Launch difftool without asking for confirmation each time
+	prompt = false
+# <=======================>
+[interactive]
+# <=======================>
+	# Apply delta highlighting to interactive command outputs
+	diffFilter = delta --color-only
+# <=======================>
+[alias]
+# <=======================>
+	# Stage all modifications in the current directory
+	a = add .
+	# Create a commit with an inline message
+	cm = commit -m
+	# Push local commits to remote tracking branch
+	ps = push
+	# Fetch and integrate remote changes
+	pl = pull
+	# Show working tree status
+	st = status
+	# Undo last commit keeping workdir status and backtracking staging area
+	uncommit = reset --soft HEAD~1
+	# Amend last commit
+	amend = commit --amend --no-edit
+	# List all custom commands defined in config
+	aliases = "!git config --get-regexp '^alias\\.' | perl -ne 'BEGIN { printf \"%-15s %s\\n\", \"ALIAS\", \"COMMAND\"; printf \"%-15s %s\\n\", \"-----\", \"-------\" } if (/^alias\\.(\\S+)\\s+(.+)/) { printf \"%-15s %s\\n\", $1, $2 }'"
+	# Quick backup of current state
+	snapshot = !sh -c 'git stash push -u -m ${1:-Snapshot} && git stash apply' -
+	# Destructive reset to mirror a fresh clone
+	nuke = !sh -c 'printf \"Nuke repository? [y/N]: \" && read opt && echo $opt | grep -qi ^y && (git reset --hard HEAD && git clean -fdx) || echo Aborted!'
+	# List top ten most frequently edited files across every commit
+	churn = "!f() { (echo 'FILE | TIMES EDITED | LATEST CHANGE'; echo '---- | ------------ | -------------'; git log --all --name-only --format=format: | grep -v '^$' | sort | uniq -c | sort -n | tail -n 10 | while read count file; do last=$(git log -1 --format='%ar' -- \"$file\"); echo \"$file | x$count | $last\"; done) | column -t -s '|'; }; f"
+	# Show branches sorted by recent activity with headers
+	recent = "!f() { (echo 'STAT | BRANCH | HASH | SUBJECT | AUTHOR | TIME'; echo '---- | ------ | ---- | ------- | ------ | ----'; git for-each-ref --sort=-committerdate refs/heads/ --format='%(HEAD) | %(color:yellow)%(refname:short)%(color:reset) | %(color:red)%(objectname:short)%(color:reset) | %(contents:subject) | %(authorname) | %(color:green)%(committerdate:relative)%(color:reset)') | column -t -s '|'; }; f"
+# <=======================>
+[filter "lfs"]
+# <=======================>
+	# Git lfs installation for whole machine
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+# <=======================>
+[color]
+# <=======================>
+	# Enable terminal colors for all git outputs
+	ui = true
+# <=======================>
+[color "branch"]
+# <=======================>
+	current = yellow bold
+	local = green bold
+	remote = cyan bold
+# <=======================>
+[color "status"]
+# <=======================>
+	added = green bold
+	changed = yellow bold
+	untracked = red bold
+# <=======================>

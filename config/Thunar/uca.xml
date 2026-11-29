@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<actions>
+<action>
+	<icon>kstars_supernovae</icon>
+	<name>Get Ownership</name>
+	<submenu>Root Actions</submenu>
+	<unique-id>1762986039903475-1</unique-id>
+	<command>/usr/bin/pkexec /usr/bin/chown -R &quot;$USER&quot;:&quot;$USER&quot; %F</command>
+	<description></description>
+	<range>*</range>
+	<patterns>*</patterns>
+	<directories/>
+	<audio-files/>
+	<image-files/>
+	<other-files/>
+	<text-files/>
+	<video-files/>
+</action>
+<action>
+	<icon>micro</icon>
+	<name>Edit with Micro</name>
+	<submenu>Root Actions</submenu>
+	<unique-id>1762974236550218-4</unique-id>
+	<command>/usr/bin/kitty sudo micro %f</command>
+	<description></description>
+	<range>1-1</range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<other-files/>
+	<text-files/>
+</action>
+<action>
+	<icon>org.xfce.thunar</icon>
+	<name>Open Thunar Here</name>
+	<submenu>Root Actions</submenu>
+	<unique-id>1762974003975120-3</unique-id>
+	<command>/usr/bin/thunar admin:///%f</command>
+	<description></description>
+	<range>1-1</range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+</action>
+<action>
+	<icon>utilities-terminal_su</icon>
+	<name>Open Terminal Here</name>
+	<submenu>Root Actions</submenu>
+	<unique-id>1762973745898201-2</unique-id>
+	<command>/usr/bin/kitty -d %f fish -c &quot;sudo fish&quot;</command>
+	<description></description>
+	<range>1-1</range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+</action>
+<action>
+	<icon>media-write-cd</icon>
+	<name>Mount ISO File</name>
+	<submenu></submenu>
+	<unique-id>1762975324377904-8</unique-id>
+	<command>/usr/bin/udisksctl loop-setup -f %f</command>
+	<description></description>
+	<range>1-1</range>
+	<patterns>*.iso</patterns>
+	<startup-notify/>
+	<other-files/>
+</action>
+<action>
+	<icon>org.gnome.Meld</icon>
+	<name>Compare Files</name>
+	<submenu></submenu>
+	<unique-id>1762974741906667-6</unique-id>
+	<command>/usr/bin/meld %F</command>
+	<description></description>
+	<range>2-3</range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<other-files/>
+	<text-files/>
+</action>
+<action>
+	<icon>org.gnome.Meld</icon>
+	<name>Compare Folders</name>
+	<submenu></submenu>
+	<unique-id>1762974772242582-7</unique-id>
+	<command>/usr/bin/meld %F</command>
+	<description></description>
+	<range>2-3</range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+</action>
+<action>
+	<icon>preferences-desktop-virtual</icon>
+	<name>Scan for virus</name>
+	<submenu></submenu>
+	<unique-id>1764151304322814-1</unique-id>
+	<command>/usr/bin/kitty --hold sudo clamscan -r %F</command>
+	<description></description>
+	<range>*</range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+	<audio-files/>
+	<image-files/>
+	<other-files/>
+	<text-files/>
+	<video-files/>
+</action>
+<action>
+	<icon>preferences-desktop-search</icon>
+	<name>Open Fuzind Here</name>
+	<submenu></submenu>
+	<unique-id>1762971972612101-1</unique-id>
+	<command>/usr/bin/kitty fuzind %f</command>
+	<description></description>
+	<range>1-1</range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+</action>
+<action>
+	<icon>utilities-terminal</icon>
+	<name>Open Terminal Here</name>
+	<submenu></submenu>
+	<unique-id>1729956235687049-1</unique-id>
+	<command>/usr/bin/kitty -d %f</command>
+	<description></description>
+	<range>1-1</range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+</action>
+<action>
+	<icon>disks</icon>
+	<name>Scan Folder Disk Usage</name>
+	<submenu></submenu>
+	<unique-id>1762974428980218-5</unique-id>
+	<command>/usr/bin/kitty btdu %f</command>
+	<description></description>
+	<range>1-1</range>
+	<patterns>*</patterns>
+	<startup-notify/>
+	<directories/>
+</action>
+</actions>

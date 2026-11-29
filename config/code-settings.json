@@ -1,0 +1,22 @@
+{
+    "editor.fontSize": 11,
+    "editor.fontFamily": "'Iosevka Nerd Font', 'monospace', monospace",
+    "editor.fontLigatures": true,
+    "workbench.colorTheme": "Matugen Bordered",
+    "files.autoSave": "afterDelay",
+    "python.defaultInterpreterPath": "/sbin/python",
+    "[python]": {
+        "diffEditor.ignoreTrimWhitespace": false,
+        "editor.defaultColorDecorators": "never"
+    },
+    "files.autoSaveWhenNoErrors": false,
+    "workbench.startupEditor": "terminal",
+    "update.mode": "none",
+    "telemetry.feedback.enabled": false,
+    "editor.formatOnPaste": false,
+    "editor.formatOnSave": false,
+    "editor.mouseWheelZoom": true,
+    "editor.accessibilitySupport": "off",
+    "editor.autoIndentOnPaste": true,
+    "typescript.updateImportsOnFileMove.enabled": "always"
+}
