@@ -14,8 +14,6 @@
 
   [Features][features]
 
-  [Screenshots][screenshots]
-
   [Installation][installation]
 
   [Updating][updating]
@@ -43,20 +41,6 @@
 <h2 align="center">Features [<a href="https://github.com/TheWisker/Dotfiles#index">↑</a>]</h2>
 
 The collection features:
-
-<h2 align="center">Screenshots [<a href="https://github.com/TheWisker/Dotfiles#index">↑</a>]</h2>
-
-<p align="center">
-  <img src="./assets/screenshots/Screenshot_One.png"/>
-</p>
-
-<p align="center">
-  <img src="./assets/screenshots/Screenshot_Two.png"/>
-</p>
-
-<p align="center">
-  <img src="./assets/screenshots/Screenshot_Three.png"/>
-</p>
 
 <h2 align="center">Installation [<a href="https://github.com/TheWisker/Dotfiles#index">↑</a>]</h2>
 
@@ -128,7 +112,6 @@ that is **really specific** to *my* setup.
 
 [description]: https://github.com/TheWisker/Dotfiles#description-
 [features]: https://github.com/TheWisker/Dotfiles#features-
-[screenshots]: https://github.com/TheWisker/Dotfiles#screenshots-
 [installation]: https://github.com/TheWisker/Dotfiles#installation-
 [updating]: https://github.com/TheWisker/Dotfiles#updating-
 [dependencies]: https://github.com/TheWisker/Dotfiles#dependencies-
