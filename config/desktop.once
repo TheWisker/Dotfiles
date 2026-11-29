@@ -55,9 +55,13 @@ ya pkg add Reledia/glow
 #  Install Hyprland plugins via hyprpm
 # <==============================================================================>
 hyprpm update || true
-hyprpm add https://github.com/ManofJELLO/HyprWindowShade
+yes | hyprpm add https://github.com/ManofJELLO/HyprWindowShade
 hyprpm enable HyprWindowShade
 hyprpm reload
+# <==============================================================================>
+#  Generate initial Matugen color files for first login
+# <==============================================================================>
+matugen image /usr/share/wallpapers/Wallpaper000.png || true
 # <==============================================================================>
 exit 0
 # <==============================================================================>
