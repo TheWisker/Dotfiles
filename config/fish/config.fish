@@ -85,8 +85,8 @@ if status --is-interactive && type -q fzf && type -q fd && type -q eza && type -
     fzf_configure_bindings --directory=\ef --history=\eh --variables=\ev --processes=\ep --git_status=\eg --git_log=\el
 end
 
-# Run initialization script, only runs once ever
-if test -f ~/.config/desktop.once
+# Run initialization script once in an interactive session
+if status --is-interactive; and test -f ~/.config/desktop.once
     bash ~/.config/desktop.once
 end
 

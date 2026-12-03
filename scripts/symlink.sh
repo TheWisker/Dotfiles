@@ -36,6 +36,7 @@ copy() {
     [[ -d "$destdir" ]] || { echo "Creating directory '${destdir}'..."; sudo mkdir -p "$destdir"; }
     echo "Copying '${src}' to '${dest}'..."
     sudo cp "${src}" "${dest}"
+    [[ -n "${3:-}" ]] && sudo chmod "$3" "${dest}"
 }
 # <===========================================================>
 #  Link files from source to destination
@@ -72,7 +73,11 @@ link_files() {
 #  Link dotfiles
 # <===========================================================>
 case "$MODE" in
-    system) copy "${SRC_PATH}/gityank.conf" "${DST_PATH_SYS}/gityank.conf";;
+    system)
+        copy "${SRC_PATH}/gityank.conf" "${DST_PATH_SYS}/gityank.conf" 644
+        copy "${SRC_PATH}/desktop.once" "${DST_PATH_SYS}/desktop.once" 755
+        copy "${SRC_PATH}/fish/config.fish" "${DST_PATH_SYS}/fish/config.fish" 644
+        ;;
     user) link_files "$SRC_PATH" "$DST_PATH_USR";;
     *) echo "Usage: ${0} {system|user}"; exit 1;;
 esac

@@ -23,6 +23,10 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 # <==============================================================================>
 echo "Flagfile for desktop.once -> If present it won't run again." > ./dsktponce.flag
 # <==============================================================================>
+#  Bootstrap user repositories and symlink dotfiles before applying configs
+# <==============================================================================>
+gityank user --noconfirm || true
+# <==============================================================================>
 #  Initialize dconf configuration
 # <==============================================================================>
 #  To get entries: dconf dump / > ~/.config/dconf.init
@@ -43,10 +47,15 @@ git clone https://github.com/corn-config/corn-vscode ~/.vscode-oss/extensions/ja
 # <==============================================================================>
 install -Dm644 ~/.config/code-settings.json ~/'.config/Code - OSS/User/settings.json'
 # <==============================================================================>
-#  Install Github-CLI extensions
+#  Install Github-CLI extensions (clone + local install avoids gh auth requirement)
 # <==============================================================================>
-gh extension install dlvhdr/gh-dash
-gh extension install dlvhdr/gh-enhance
+for ext in dlvhdr/gh-dash dlvhdr/gh-enhance; do
+    tmp_ext="$(mktemp -d)"
+    if git clone --depth 1 "https://github.com/${ext}.git" "$tmp_ext"; then
+        (cd "$tmp_ext" && gh extension install .) || true
+    fi
+    rm -fr "$tmp_ext"
+done
 # <==============================================================================>
 #  Install Yazi plugins
 # <==============================================================================>
