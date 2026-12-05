@@ -3,3 +3,7 @@ GAMESCOPE=1
 GAMESCOPE_W=2560
 GAMESCOPE_H=1440
 <#> END <#>
+
+<#> NoMansSky <#>
+GAMESCOPE=1
+<#> END <#>
