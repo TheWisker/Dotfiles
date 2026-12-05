@@ -10,4 +10,5 @@ GAMESCOPE=1
 
 <#> HeatSignature <#>
 GAMESCOPE=1
+SERVICES=()
 <#> END <#>
