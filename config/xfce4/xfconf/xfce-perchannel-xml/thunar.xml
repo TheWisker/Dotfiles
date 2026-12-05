@@ -7,6 +7,14 @@
   <property name="last-sort-column" type="string" value="THUNAR_COLUMN_NAME" locked="*"/>
   <property name="last-sort-order" type="string" value="GTK_SORT_ASCENDING" locked="*"/>
   <property name="last-details-view-visible-columns" type="string" value="THUNAR_COLUMN_DATE_MODIFIED,THUNAR_COLUMN_NAME,THUNAR_COLUMN_SIZE,THUNAR_COLUMN_TYPE"/>
+  <property name="hidden-bookmarks" type="array">
+    <value type="string" value="recent:///"/>
+    <value type="string" value="file:///home/wisker/Desktop"/>
+    <value type="string" value="network:///"/>
+  </property>
+  <property name="hidden-devices" type="array">
+    <value type="string" value="0A5070CF5070C2CD"/>
+  </property>
   <property name="misc-single-click" type="bool" value="false"/>
   <property name="shortcuts-icon-size" type="string" value="THUNAR_ICON_SIZE_32"/>
   <property name="shortcuts-icon-emblems" type="bool" value="true"/>
@@ -41,5 +49,5 @@
   <property name="last-menubar-visible" type="bool" value="false"/>
   <property name="misc-highlighting-enabled" type="bool" value="true"/>
   <property name="misc-symbolic-icons-in-toolbar" type="bool" value="true"/>
-  <property name="last-toolbar-items" type="string" value="menu:1,back:1,forward:1,open-parent:1,open-home:0,new-tab:0,new-window:0,toggle-split-view:1,undo:0,redo:0,zoom-out:0,zoom-in:0,zoom-reset:0,view-as-icons:0,view-as-detailed-list:0,view-as-compact-list:0,view-switcher:0,location-bar:1,reload:1,search:0,uca-action-1762986039903475-1:0,uca-action-1762974003975120-3:0,uca-action-1762973745898201-2:0,uca-action-1762971972612101-1:1,uca-action-1729956235687049-1:1,uca-action-1762974428980218-5:1"/>
+  <property name="last-toolbar-items" type="string" value="menu:0,back:1,forward:1,open-parent:1,open-home:1,new-tab:0,new-window:0,toggle-split-view:0,undo:0,redo:0,zoom-out:0,zoom-in:0,zoom-reset:0,view-as-icons:0,view-as-detailed-list:0,view-as-compact-list:0,view-switcher:0,location-bar:1,reload:0,search:1,uca-action-1762986039903475-1:0,uca-action-1762974003975120-3:0,uca-action-1762973745898201-2:1,uca-action-1764151304322814-1:1,uca-action-1762971972612101-1:1,uca-action-1729956235687049-1:1,uca-action-1762974428980218-5:1"/>
 </channel>
