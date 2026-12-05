@@ -7,3 +7,7 @@ GAMESCOPE_H=1440
 <#> NoMansSky <#>
 GAMESCOPE=1
 <#> END <#>
+
+<#> HeatSignature <#>
+GAMESCOPE=1
+<#> END <#>
