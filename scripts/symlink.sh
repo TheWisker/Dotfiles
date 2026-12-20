@@ -20,6 +20,13 @@
 SRC_PATH="$(cd "$(dirname "$0")/../config" && pwd)"
 DST_PATH_USR="${HOME}/.config"
 DST_PATH_SYS='/etc/skel/.config'
+# Runtime-mutated configs copied (overwritten) instead of symlinked
+COPY_FILES=(
+    "fish/fish_variables"
+    "Thunar/accels.scm"
+    "mimeapps.list"
+    "git/config"
+)
 # <===========================================================>
 MODE="$1"
 # <===========================================================>
@@ -58,9 +65,19 @@ link_files() {
         [[ $line =~ ^#!.*bash ]] && chmod +x "$file"
         # Create the necessary directories in destination
         mkdir -p "$(dirname "$target")"
-        # Link the file
-        echo -n "> Linking '${relative}'... "
-        ln -sf "$file" "$target" && echo "[OK]" || echo "[FAIL]"
+        # Copy runtime-mutated files (replacing any prior symlink); symlink everything else
+        local copy_match=0 item
+        for item in "${COPY_FILES[@]}"; do
+            [[ "$relative" == "$item" ]] && { copy_match=1; break; }
+        done
+        if (( copy_match == 1 )); then
+            echo -n "> Copying '${relative}'... "
+            [[ -L "$target" ]] && rm -f "$target"
+            cp -f "$file" "$target" && echo "[OK]" || echo "[FAIL]"
+        else
+            echo -n "> Linking '${relative}'... "
+            ln -sf "$file" "$target" && echo "[OK]" || echo "[FAIL]"
+        fi
     done
     # Delete broken symlinks targetting files in our source
     find "$dest" -type l -lname "${src}/*" -xtype l -delete -print | while IFS= read -r del; do
