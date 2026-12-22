@@ -28,8 +28,8 @@ if type -q kvantummanager
 end
 
 # Export variable for micro
-if type -q kvantummanager
-    set -x MICRO_TRUECOLOR to 1
+if type -q micro
+    set -x MICRO_TRUECOLOR 1
 end
 
 # Add ~/.local/bin to PATH

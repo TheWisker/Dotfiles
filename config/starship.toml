@@ -28,6 +28,7 @@ $hg_branch\
 $docker_context\
 $package\
 $c\
+$bun\
 $cmake\
 $cobol\
 $daml\
@@ -52,6 +53,7 @@ $lua\
 $nim\
 $nodejs\
 $ocaml\
+$odin\
 $opa\
 $perl\
 $php\
@@ -249,7 +251,7 @@ format = " via [$symbol($version)]($style)"
 [conda]
 symbol = '🅒'
 style = "bold blue"
-format = " via [$symbol$environment)]($style)"
+format = " via [$symbol$environment]($style)"
 # <==============================================================>
 [container]
 symbol = '⬢'
@@ -385,7 +387,7 @@ format = " via [$symbol($version)]($style)"
 [meson]
 symbol = '⬢'
 style = "bold blue"
-format = " via [$symbol$project($style)"
+format = " via [$symbol$project]($style)"
 # <==============================================================>
 [nats]
 symbol = '✉️'

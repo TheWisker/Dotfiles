@@ -1,3 +1,3 @@
 function pkgsize --wraps=expac\ -H\ M\ \'\%m\\t\%n\'\ \|\ sort\ -h\ \|\ nl --description alias\ pkgsize=expac\ -H\ M\ \'\%m\\t\%n\'\ \|\ sort\ -h\ \|\ nl
-    expac -H M '%m\t%n' | sort -h | nl $argv
+    expac -H M '%m\t%n' $argv | sort -h | nl
 end

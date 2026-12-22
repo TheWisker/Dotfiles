@@ -279,10 +279,10 @@ records = true
 [daemon]
 # <=========================================>
 ## Enables using the daemon to sync.
-enabled = true
+enabled = false
 # <=========================================>
 ## Automatically start and manage the daemon when needed.
-## Not compatible with `systemd_socket = true`.
+## Not compatible with `systemd_socket = false`.
 autostart = false
 # <=========================================>
 ## How often the daemon should sync in seconds
@@ -300,12 +300,12 @@ socket_path = "~/.local/share/atuin/atuin.sock"
 ## Use systemd socket activation rather than opening the given path (the path must still be correct for the client)
 ## linux: false
 ## mac/windows: Not Supported
-systemd_socket = true
+systemd_socket = false
 # <=========================================>
 ## The port that should be used for TCP on non unix systems
 # tcp_port = 8889
 # <=========================================>
-# [theme]
+[theme]
 ## Color theme to use for rendering in the terminal.
 ## There are some built-in themes, including the base theme ("default"),
 ## "autumn" and "marine". You can add your own themes to the "./themes" subdirectory of your

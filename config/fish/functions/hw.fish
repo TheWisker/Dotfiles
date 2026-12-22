@@ -1,3 +1,3 @@
-function hw --wraps='hwinfo --short' --description 'alias hw=hwinfo --short'
-    hwinfo --short $argv
+function hw --wraps='inxi -b' --description 'alias hw=inxi -b'
+    inxi -b $argv
 end

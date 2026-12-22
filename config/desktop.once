@@ -47,14 +47,10 @@ git clone https://github.com/corn-config/corn-vscode ~/.vscode-oss/extensions/ja
 # <==============================================================================>
 install -Dm644 ~/.config/code-settings.json ~/'.config/Code - OSS/User/settings.json'
 # <==============================================================================>
-#  Install Github-CLI extensions (clone + local install avoids gh auth requirement)
+#  Install Github-CLI extensions
 # <==============================================================================>
 for ext in dlvhdr/gh-dash dlvhdr/gh-enhance; do
-    tmp_ext="$(mktemp -d)"
-    if git clone --depth 1 "https://github.com/${ext}.git" "$tmp_ext"; then
-        (cd "$tmp_ext" && gh extension install .) || true
-    fi
-    rm -fr "$tmp_ext"
+    gh extension install "$ext" || true
 done
 # <==============================================================================>
 #  Install Yazi plugins

@@ -128,7 +128,7 @@ extract = [
 # <==============================>
 rules = [
 	# Directories
-	{ url = '*/', use = [ 'edit', 'open', 'reveal' ] },
+	{ url = '*/', use = [ 'open', 'reveal' ] },
 
 	# Plain text & text-based application formats
 	{ mime = 'text/*', use = [ 'edit', 'reveal' ] },
