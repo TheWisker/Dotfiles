@@ -14,23 +14,14 @@
 # Shadow greeting
 set fish_greeting
 
-# Usual environment variables
-set -x PAGER /usr/bin/bat
-set -x SHELL /usr/bin/fish
-set -x EDITOR /usr/bin/micro
-set -x BROWSER /usr/bin/firefox
-
-# Set Gtk4 theme
-set -x GTK_THEME "Orchis"
-# Export variable need for kvantum
-if type -q kvantummanager
-   set -x QT_STYLE_OVERRIDE "kvantum"
-end
-
-# Export variable for micro
-if type -q micro
-    set -x MICRO_TRUECOLOR 1
-end
+# Usual environment variables (mirrors environment.d/env.conf without subprocess checks)
+set -qx PAGER; or set -x PAGER /usr/bin/bat
+set -qx SHELL; or set -x SHELL /usr/bin/fish
+set -qx EDITOR; or set -x EDITOR /usr/bin/micro
+set -qx BROWSER; or set -x BROWSER /usr/bin/firefox
+set -qx GTK_THEME; or set -x GTK_THEME "Orchis"
+set -qx QT_STYLE_OVERRIDE; or set -x QT_STYLE_OVERRIDE "kvantum"
+set -qx MICRO_TRUECOLOR; or set -x MICRO_TRUECOLOR 1
 
 # Add ~/.local/bin to PATH
 if test -d ~/.local/bin
@@ -39,18 +30,29 @@ if test -d ~/.local/bin
     end
 end
 
-# Zoxide cd if session is interactive
+# Zoxide cd if session is interactive (cached by binary mtime)
 if status --is-interactive && type -q zoxide
     # Print matched directory before cd
     set -gx _ZO_ECHO 1
-    zoxide init --cmd cd --hook pwd fish | source
+    set -l _zoxide_bin (command -s zoxide)
+    set -l _zoxide_cache ~/.cache/fish/zoxide.fish
+    if not test -f $_zoxide_cache; or test $_zoxide_bin -nt $_zoxide_cache
+        mkdir -p ~/.cache/fish
+        zoxide init --cmd cd --hook pwd fish > $_zoxide_cache
+    end
+    source $_zoxide_cache
 end
 
-# Starship prompt if session is interactive
-if status --is-interactive && type -q starship
+# Starship prompt if session is interactive (cached by binary mtime)
+if status --is-interactive && test -x /usr/bin/starship
     # Disable usual prompt
     set VIRTUAL_ENV_DISABLE_PROMPT 1
-    source (/usr/bin/starship init fish --print-full-init | psub)
+    set -l _starship_cache ~/.cache/fish/starship.fish
+    if not test -f $_starship_cache; or test /usr/bin/starship -nt $_starship_cache
+        mkdir -p ~/.cache/fish
+        /usr/bin/starship init fish --print-full-init > $_starship_cache
+    end
+    source $_starship_cache
 end
 
 # Sponge configuration
@@ -61,12 +63,22 @@ if status --is-interactive
     set sponge_purge_only_on_exit true
 end
 
-# Atuin configuration
+# Atuin configuration (cached by binary mtime)
 if status --is-interactive && type -q atuin
-    # Init hex for own buffer
-    atuin hex init fish | source
+    set -l _atuin_bin (command -s atuin)
+    set -l _atuin_hex_cache ~/.cache/fish/atuin-hex.fish
+    set -l _atuin_cache ~/.cache/fish/atuin.fish
+    if not test -f $_atuin_hex_cache; or test $_atuin_bin -nt $_atuin_hex_cache
+        mkdir -p ~/.cache/fish
+        atuin hex init fish > $_atuin_hex_cache
+    end
+    source $_atuin_hex_cache
     # Init atuin without bindings
-    atuin init fish --disable-ctrl-r --disable-up-arrow | source
+    if not test -f $_atuin_cache; or test $_atuin_bin -nt $_atuin_cache
+        mkdir -p ~/.cache/fish
+        atuin init fish --disable-ctrl-r --disable-up-arrow > $_atuin_cache
+    end
+    source $_atuin_cache
     # Set custom keybinding to launch atuin
     bind alt-a _atuin_search
 end
@@ -86,7 +98,7 @@ if status --is-interactive && type -q fzf && type -q fd && type -q eza && type -
 end
 
 # Run initialization script once in an interactive session
-if status --is-interactive; and test -f ~/.config/desktop.once
+if status --is-interactive; and not test -f ~/.config/dsktponce.flag; and test -f ~/.config/desktop.once
     bash ~/.config/desktop.once
 end
 

@@ -5,7 +5,7 @@
 	<name>Get Ownership</name>
 	<submenu>Root Actions</submenu>
 	<unique-id>1762986039903475-1</unique-id>
-	<command>/usr/bin/pkexec /usr/bin/chown -R &quot;$USER&quot;:&quot;$USER&quot; %F</command>
+	<command>sh -c 'u=$(id -u); g=$(id -g); exec /usr/bin/pkexec /usr/bin/chown -R "$u:$g" "$@"' _ %F</command>
 	<description></description>
 	<range>*</range>
 	<patterns>*</patterns>

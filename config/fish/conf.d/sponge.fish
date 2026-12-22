@@ -1,3 +1,7 @@
+if not status is-interactive
+  exit
+end
+
 # Sponge version
 set --global sponge_version 1.1.0
 

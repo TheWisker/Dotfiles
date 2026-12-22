@@ -169,11 +169,11 @@ suppress_preload = true
 # <==============================>
 # Maximum memory allocation limit in bytes for decoding a single image, 0 for unlimited
 # <==============================>
-image_alloc = 0
+image_alloc = 536870912
 # <==============================>
 # An array of [width, height], maximum image size (in pixels) for decoding a single image, and 0 for unlimited
 # <==============================>
-image_bound = [0, 0]
+image_bound = [8192, 8192]
 # <==============================>
 
 # <==============================>

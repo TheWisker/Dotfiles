@@ -60,9 +60,14 @@ link_files() {
         # Determine the relative path to file
         local relative="${file#$src/}"
         local target="${dest}/${relative}"
-        # Validate shebang and grant execution to the source file
-        read -r line < "$file"
-        [[ $line =~ ^#!.*bash ]] && chmod +x "$file"
+        # Validate shebang and grant execution to text script files
+        case "$relative" in
+            *.png|*.jpg|*.jpeg|*.webp|*.svg|*.ttf|*.otf|*.woff2|*.ico|*.icns|*.pdf) ;;
+            *)
+                read -r line < "$file"
+                [[ $line =~ ^#!.*(ba|da)?sh ]] && chmod +x "$file"
+                ;;
+        esac
         # Create the necessary directories in destination
         mkdir -p "$(dirname "$target")"
         # Copy runtime-mutated files (replacing any prior symlink); symlink everything else

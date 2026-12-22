@@ -243,6 +243,7 @@ version_format = "v${raw}"
 format = " via [$symbol($version)]($style)"
 # <==============================================================>
 [cobol]
+disabled = true
 symbol = '⚙️'
 style = "bold blue"
 version_format = "v${raw}"
@@ -265,6 +266,7 @@ version_format = "v${raw}"
 format = " via [$symbol($version)]($style)"
 # <==============================================================>
 [daml]
+disabled = true
 symbol = 'Λ'
 style = "bold blue"
 version_format = "v${raw}"
@@ -312,6 +314,7 @@ version_format = "v${raw}"
 format = " via [$symbol($version)]($style)"
 # <==============================================================>
 [fennel]
+disabled = true
 symbol = '🧅'
 style = "bold blue"
 version_format = "v${raw}"
@@ -333,6 +336,7 @@ version_format = "v${raw}"
 format = " via [$symbol($version)]($style)"
 # <==============================================================>
 [guix_shell]
+disabled = true
 symbol = 'Gx'
 style = "bold blue"
 format = " via [$symbol]($style)"
@@ -349,6 +353,7 @@ style = "bold blue"
 format = " via [$symbol($version)]($style)"
 # <==============================================================>
 [haxe]
+disabled = true
 symbol = '⌘'
 style = "bold blue"
 version_format = "v${raw}"
@@ -390,6 +395,7 @@ style = "bold blue"
 format = " via [$symbol$project]($style)"
 # <==============================================================>
 [nats]
+disabled = true
 symbol = '✉️'
 style = "bold blue"
 format = " on [$symbol$name]($style)"
@@ -423,12 +429,14 @@ style = "bold blue"
 format = " via [$symbol($version)]($style)"
 # <==============================================================>
 [opa]
+disabled = true
 symbol = '🪖'
 style = "bold blue"
 version_format = "v${raw}"
 format = " via [$symbol($version)]($style)"
 # <==============================================================>
 [openstack]
+disabled = true
 symbol = '☁️'
 style = "bold blue"
 format = ' on [$symbol$cloud(\($project\))]($style)'
@@ -452,6 +460,7 @@ version_format = "v${raw}"
 format = " via [$symbol($version)]($style)"
 # <==============================================================>
 [purescript]
+disabled = true
 symbol = '<=>'
 style = "bold blue"
 version_format = "v${raw}"
@@ -464,6 +473,7 @@ version_format = "v${raw}"
 format = ' via [$symbol$pyenv_prefix($version)( \($virtualenv\))]($style)'
 # <==============================================================>
 [quarto]
+disabled = true
 symbol = '⨁'
 style = "bold blue"
 version_format = "v${raw}"
@@ -476,12 +486,14 @@ version_format = "v${raw}"
 format = " via [$symbol($version)]($style)"
 # <==============================================================>
 [raku]
+disabled = true
 symbol = '🦋'
 style = "bold blue"
 version_format = "v${raw}"
 format = " via [$symbol($version(-$vm_version))]($style)"
 # <==============================================================>
 [red]
+disabled = true
 symbol = '🔺'
 style = "bold blue"
 version_format = "v${raw}"
@@ -506,17 +518,20 @@ version_format = "v${raw}"
 format = " via [$symbol($version)]($style)"
 # <==============================================================>
 [singularity]
+disabled = true
 symbol = 'Sng'
 style = "bold blue"
 format = ' on [$symbol\[$env\]]($style)'
 # <==============================================================>
 [solidity]
+disabled = true
 symbol = 'S'
 style = "bold blue"
 version_format = "v${major}.${minor}.${patch}"
 format = " via [$symbol($version)]($style)"
 # <==============================================================>
 [spack]
+disabled = true
 symbol = '🅢'
 style = "bold blue"
 format = " via [$symbol$environment]($style)"
@@ -540,12 +555,14 @@ version_format = "v${raw}"
 format = " via [$symbol($version)]($style)"
 # <==============================================================>
 [vagrant]
+disabled = true
 symbol = '⍱'
 style = "bold blue"
 version_format = "v${raw}"
 format = " via [$symbol($version)]($style)"
 # <==============================================================>
 [vlang]
+disabled = true
 symbol = 'V'
 style = "bold blue"
 version_format = "v${raw}"
