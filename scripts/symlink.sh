@@ -20,6 +20,7 @@
 SRC_PATH="$(cd "$(dirname "$0")/../config" && pwd)"
 DST_PATH_USR="${HOME}/.config"
 DST_PATH_SYS='/etc/skel/.config'
+HOST="$(tr -d '[:space:]' < /etc/hostname 2>/dev/null || uname -n)"
 # Runtime-mutated configs copied (overwritten) instead of symlinked
 COPY_FILES=(
     "fish/fish_variables"
@@ -37,6 +38,8 @@ MODE="$1"
 copy() {
     local src="$1" dest="$2"
     local destdir="$(dirname "$dest")"
+    # Prefer host-specific override if present
+    [[ -f "${src}@${HOST}" ]] && src="${src}@${HOST}"
     # Check if source file exists
     [[ -f "$src" ]] || { echo "Source file '${src}' does not exist!"; return 1; }
     # Create destination directory if it doesn't exist
@@ -55,11 +58,33 @@ link_files() {
     # Create destination directory if it doesn't exist
     [[ -d "$dest" ]] || { echo "Creating directory '${dest}'..."; mkdir -p "$dest"; }
     echo "Symlinking dotfiles to '${dest}'..."
-    # Recursively find all items in the source directory
-    find "$src" -type f -print0 | while IFS= read -r -d '' file; do
+    # Collect winning source per destination path (@<host> overrides shared base)
+    local -A selected=()
+    while IFS= read -r -d '' file; do
         # Determine the relative path to file
         local relative="${file#$src/}"
-        local target="${dest}/${relative}"
+        local base="$(basename "$relative")"
+        local dir="$(dirname "$relative")"
+        local target_rel="$relative"
+        local override=0
+        # Handle @<host> suffix overrides (skip files targeting other hosts)
+        if [[ "$base" =~ ^(.+)@([^/@]+)$ ]]; then
+            local file_stem="${BASH_REMATCH[1]}"
+            local file_host="${BASH_REMATCH[2]}"
+            [[ "$file_host" == "$HOST" ]] || continue
+            [[ "$dir" == "." ]] && target_rel="$file_stem" || target_rel="${dir}/${file_stem}"
+            override=1
+        fi
+        # Prefer host-specific override over shared base regardless of find order
+        if [[ -z "${selected[$target_rel]:-}" || $override -eq 1 ]]; then
+            selected["$target_rel"]="$file"
+        fi
+    done < <(find "$src" -type f -print0)
+    # Symlink or copy selected files to destination
+    local relative file target
+    for relative in "${!selected[@]}"; do
+        file="${selected[$relative]}"
+        target="${dest}/${relative}"
         # Validate shebang and grant execution to text script files
         case "$relative" in
             *.png|*.jpg|*.jpeg|*.webp|*.svg|*.ttf|*.otf|*.woff2|*.ico|*.icns|*.pdf) ;;
